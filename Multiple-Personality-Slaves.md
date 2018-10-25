@@ -1,8 +1,10 @@
 # Overview
 
-This page documents the developments relating to Multiple Personality Slaves, i.e. the ability for a single 1-wire slave device, implemented using this library, to respond to ROM Commands addressing multiple 64-bit ROM Codes, potentially having multiple Family Codes (personalities).
+This page documents the developments relating to Multiple Personality Slaves, i.e. the ability for a single physical 1-wire slave device, implemented using this library, to impersonate multiple (virtual) 1-Wire slave devices, each with its own unique 64-bit ROM Code, either having a common or different Family Codes (functionalities/personalities).
 
-This could be useful, when emulating multiple standard 1-wire slave devices on a single MCU. A [[Multiple Personality Slaves]] implementation could simultaneously, to the 1-Wire bus Master, appear as one (or more) [1-Wire slave devices](https://para.maximintegrated.com/en/index.mvp?tree=1wire):
+The main challenge expected in achieving the goal of being able to simultaneously support multiple (target: 8) virtual slave devices, is expected to being able to provide timely responses to ROM_SEARCH commands, within the narrow bit timeslot allocated by the 1-wire specification.
+
+The support of multiple virtual slave node on a single physical slave node can be useful when emulating standard 1-wire slave devices on a single MCU. A [[Multiple Personality Slaves]] implementation could simultaneously, to the 1-Wire bus Master, appear as one or more [1-Wire slave devices](https://para.maximintegrated.com/en/index.mvp?tree=1wire) from this list:
 * [DS2408 8-Channel Addressable Switch](https://www.maximintegrated.com/en/products/digital/memory-products/DS2408.html)
 * [DS2413 Dual Channel Addressable Switch](https://www.maximintegrated.com/en/products/interface/controllers-expanders/DS2413.html)
 * [DS28E05 EEPROM (112 bytes)](https://www.maximintegrated.com/en/products/digital/memory-products/DS28E05.html)
